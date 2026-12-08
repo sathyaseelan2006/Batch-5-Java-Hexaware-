@@ -1,0 +1,34 @@
+CLASS Stack
+
+    INITIALIZE list as empty
+
+    FUNCTION push(item)
+        ADD item to the END of list
+    END FUNCTION
+
+    FUNCTION pop()
+        IF list is empty THEN
+            RETURN "empty"
+        END IF
+
+        item = REMOVE last element from list
+        RETURN item
+    END FUNCTION
+
+    FUNCTION peek()
+        IF list is empty THEN
+            RETURN "empty"
+        END IF
+
+        RETURN last element of list
+    END FUNCTION
+
+    FUNCTION is_empty()
+        RETURN list is empty
+    END FUNCTION
+
+    FUNCTION size()
+        RETURN number of elements in list
+    END FUNCTION
+
+END CLASS

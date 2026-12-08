@@ -1,0 +1,48 @@
+FUNCTION merge_sort(records)
+
+    IF length(records) <= 1 THEN
+        RETURN records, 0
+    END IF
+
+    mid = length(records) / 2
+
+    left = first half of records
+    right = second half of records
+
+    left_sorted, left_count = merge_sort(left)
+    right_sorted, right_count = merge_sort(right)
+
+    merged, merge_count = merge(left_sorted, right_sorted)
+
+    RETURN merged, left_count + right_count + merge_count
+
+END FUNCTION
+
+
+FUNCTION merge(left, right)
+
+    result = empty list
+    i = 0
+    j = 0
+    comparisons = 0
+
+    WHILE i < length(left) AND j < length(right)
+
+        comparisons = comparisons + 1
+
+        IF left[i].marks <= right[j].marks THEN
+            ADD left[i] TO result
+            i = i + 1
+        ELSE
+            ADD right[j] TO result
+            j = j + 1
+        END IF
+
+    END WHILE
+
+    ADD remaining elements of left to result
+    ADD remaining elements of right to result
+
+    RETURN result, comparisons
+
+END FUNCTION

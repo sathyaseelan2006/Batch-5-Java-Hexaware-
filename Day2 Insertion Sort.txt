@@ -1,0 +1,29 @@
+FUNCTION insertion_sort(records)
+
+    comparisons = 0
+
+    FOR i = 1 TO length(records) - 1
+
+        key = records[i]
+        j = i - 1
+
+        WHILE j >= 0
+
+            comparisons = comparisons + 1
+
+            IF records[j].marks > key.marks THEN
+                records[j + 1] = records[j]
+                j = j - 1
+            ELSE
+                BREAK
+            END IF
+
+        END WHILE
+
+        records[j + 1] = key
+
+    END FOR
+
+    RETURN sorted records, comparisons
+
+END FUNCTION
