@@ -1,0 +1,59 @@
+longest_run(days):                
+    left = 0
+    bestLen = 0
+    bestStart = -1
+    bestEnd = -1
+    for right from 0 to length - 1:
+        if days[right] == 0:
+            left = right + 1      
+        else:
+            len = right - left + 1
+            if len > bestLen:
+                bestLen = len
+                bestStart = left
+                bestEnd = right
+    if bestLen == 0: return (0, none)
+    return (bestLen, bestStart + 1, bestEnd + 1)  
+
+
+
+rolling_average(scores, k):        
+    if k > length or k <= 0: return (empty list, none)
+    windowSum = 0
+    for i from 0 to k - 1:
+        windowSum += scores[i]      
+    averages = [round1(windowSum / k)]
+    bestSum = windowSum
+    bestStart = 0
+    for right from k to length - 1:
+        windowSum += scores[right]     
+        windowSum -= scores[right - k]  
+        averages.append(round1(windowSum / k))
+        if windowSum > bestSum:
+            bestSum = windowSum
+            bestStart = right - k + 1
+    return (averages, bestStart + 1, bestStart + k)  
+
+
+1 1 0 1 1 0 1 1 1 1
+
+right 0: len 1, best 1
+right 1: len 2, best 2
+right 2: it's a 0, zeros 1, window 0-2, len 3, best 3
+right 3: len 4, best 4
+right 4: len 5, best 5 (window 0-4)
+right 5: it's a 0, zeros 2, so shrink
+left 0 is a 1, left 1
+left 1 is a 1, left 2
+left 2 is a 0, zeros 1, left 3
+window 3-5, len 3, no update
+right 6: len 4, no update
+right 7: len 5, no update (not greater than 5)
+right 8: len 6, best 6 (window 3-8)
+right 9: len 7, best 7 (window 3-9)
+
+
+
+
+
+

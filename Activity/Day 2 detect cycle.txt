@@ -1,0 +1,36 @@
+add_prerequisite(Capstone, DS)     
+
+color[all] = WHITE
+path = []
+
+find_cycle(graph):
+    for each course in graph:
+        if color[course] == WHITE:
+            result = dfs(course)
+            if result != NULL: return result
+    return NULL
+
+dfs(course):
+    color[course] = GREY
+    path.append(course)
+    for next in graph[course]:
+        if color[next] == GREY:                 
+            start = path.indexOf(next)
+            return path[start..end] + next       
+        if color[next] == WHITE:
+            result = dfs(next)
+            if result != NULL: return result
+    color[course] = BLACK                        
+    path.removeLast()
+    return NULL
+
+kahn(graph):
+    compute in_degree of every course
+    queue = courses with in_degree 0
+    placed = []
+    while queue not empty:
+        c = queue.pop(); placed.append(c)
+        for next in graph[c]:
+            in_degree[next]--
+            if in_degree[next] == 0: queue.add(next)
+    if placed.size < total: print "circular prerequisite!"
