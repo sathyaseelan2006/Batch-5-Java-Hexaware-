@@ -1,4 +1,4 @@
-FUNCTION merge_sort(records)
+Function merge_sort(records)
 
     IF length(records) <= 1 THEN
         RETURN records, 0
@@ -16,10 +16,10 @@ FUNCTION merge_sort(records)
 
     RETURN merged, left_count + right_count + merge_count
 
-END FUNCTION
+END Function
 
 
-FUNCTION merge(left, right)
+Function merge(left, right)
 
     result = empty list
     i = 0
@@ -45,4 +45,4 @@ FUNCTION merge(left, right)
 
     RETURN result, comparisons
 
-END FUNCTION
+END Function
